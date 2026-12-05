@@ -1,0 +1,24 @@
+Options -Indexes
+ServerSignature Off
+DirectoryIndex index.php
+
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_flag expose_php Off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_flag expose_php Off
+</IfModule>
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(sql|log|md)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+ErrorDocument 403 /error.php?code=403
+ErrorDocument 404 /error.php?code=404
+ErrorDocument 500 /error.php?code=500

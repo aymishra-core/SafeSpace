@@ -1,0 +1,6 @@
+config/config.php
+logs/*.log
+logs/*.log.*
+logs/login_attempts.json
+logs/backups/
+.DS_Store

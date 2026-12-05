@@ -1,0 +1,37 @@
+# AI Safe Space Driven Analysis Production
+# Document root is htdocs. config/, logs/, includes/, scoring/, and scripts/ stay outside it.
+# server_tokens and autoindex are off. Add the HSTS line only on the HTTPS server.
+
+server {
+    listen 80;
+    server_name example.universalai.in;
+    root /var/www/AI-Safe-Space-Driven-Analysis-Production/htdocs;
+    index index.php;
+    server_tokens off;
+    autoindex off;
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options SAMEORIGIN always;
+    add_header Referrer-Policy same-origin always;
+
+    location ~* \.(sql|log|md)$ { deny all; }
+    location ^~ /config/ { deny all; }
+    location ^~ /logs/ { deny all; }
+    location ^~ /includes/ { deny all; }
+    location ^~ /scoring/ { deny all; }
+    location ^~ /scripts/ { deny all; }
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+}
+
+# HTTPS server: same block as above, plus:
+#   listen 443 ssl;
+#   add_header Strict-Transport-Security "max-age=31536000" always;

@@ -1,0 +1,7 @@
+# Refuse web access if the host document root is the project folder
+# instead of htdocs/.
+Options -Indexes
+ServerSignature Off
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>

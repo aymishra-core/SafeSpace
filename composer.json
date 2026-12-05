@@ -1,0 +1,9 @@
+{
+    "name": "universal-ai/ai-safe-space-driven-analysis-production",
+    "description": "AI Safe Space Driven Analysis Production",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.0"
+    }
+}
